@@ -27,4 +27,12 @@ $('#file').onchange=e=>{let f=e.target.files[0];if(f){lectures.push(f.name);loca
 $('#addSubject').onclick=()=>{let v=$('#subjectName').value.trim();if(v){subjects.push(v);localStorage.setItem('spiderSubjects',JSON.stringify(subjects));$('#subjectName').value='';render()}};
 $('#ask').onclick=()=>{$('#aiReply').textContent='ميزة الرد الذكي لم تُربط بعد. سيتم تفعيلها بعد إعداد خدمة AI آمنة.'};render();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("SPIDER Service Worker Ready"))
+      .catch(error => console.error("SW Error:", error));
+  });
+}
 </script></body></html>
