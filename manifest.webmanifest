@@ -22,7 +22,16 @@
       "type": "image/png",
       "purpose": "any"
     },
-    {
+    ,
+"screenshots": [
+  {
+    "src": "/SPIDER/screenshots/spider-home.png",
+    "sizes": "1080x2400",
+    "type": "image/png",
+    "form_factor": "narrow",
+    "label": "SPIDER Home Screen"
+  }
+]{
       "src": "/SPIDER/launchericon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
