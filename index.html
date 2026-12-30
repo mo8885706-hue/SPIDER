@@ -24,8 +24,44 @@ function render(){ $('#lectureList').innerHTML=lectures.length?lectures.map(x=>`
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');['home','subjects','lectures','ai','progress'].forEach(p=>$('#'+p).classList.toggle('hidden',p!==b.dataset.page));});
 $('#file').onchange=e=>{let f=e.target.files[0];if(f){lectures.push(f.name);localStorage.setItem('spiderLectures',JSON.stringify(lectures));render();alert('تمت إضافة اسم الملف للقائمة. تحليل المحتوى غير مفعّل بعد.')}};
-$('#addSubject').onclick=()=>{let v=$('#subjectName').value.trim();if(v){subjects.push(v);localStorage.setItem('spiderSubjects',JSON.stringify(subjects));$('#subjectName').value='';render()}};
-$('#ask').onclick=()=>{$('#aiReply').textContent='ميزة الرد الذكي لم تُربط بعد. سيتم تفعيلها بعد إعداد خدمة AI آمنة.'};render();
+
+$('#ask').onclick = async () => {
+  const question = $('#question').value.trim();
+  const reply = $('#aiReply');
+  const button = $('#ask');
+
+  if (!question) {
+    reply.textContent = 'اكتب سؤالك الأول.';
+    return;
+  }
+
+  button.disabled = true;
+  reply.textContent = 'SPIDER AI بيفكر...';
+
+  try {
+    const response = await fetch(
+      'https://spiderai.mo8885706.workers.dev/chat',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: question })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'حصل خطأ');
+    }
+
+    reply.textContent = data.reply;
+  } catch (error) {
+    reply.textContent = 'حصل خطأ: ' + error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
+
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script><script>
 if ("serviceWorker" in navigator) {
